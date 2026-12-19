@@ -72,7 +72,7 @@ router = APIRouter()
 LOGGER = logging.getLogger(__name__)
 
 
-@router.get("/health")
+@router.get("/health", summary="Check API liveness without probing the database")
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
